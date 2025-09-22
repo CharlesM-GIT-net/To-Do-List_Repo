@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import './TodoList.css';
 
+const [todos, setTodos] = useState([]);
+const [headingInput, setHeadingInput] = useState('');
+const [listInputs, setListInputs] = useState ({});
 const TodoList = () => {
   
 
@@ -13,14 +16,11 @@ const TodoList = () => {
             type="text"
             className="heading-input"
             placeholder="Enter heading"
-            
+
           />
-          <button className="add-list-button">Add Heading</button>
         </div>
       </div>
-      <div className="todo_main">
-        
-      </div>
+
     </>
   );
 };
