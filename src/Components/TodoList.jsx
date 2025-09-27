@@ -3,12 +3,29 @@ import './TodoList.css';
 
 const handleAddTodo = () => {
   if (headingInput.trim() !== ''){
-    setTodos([...todos, {GroceryItems: headingInput, lists: []}]);
+    setTodos([...todos, {heading: headingInput, lists: []}]);
     setHeadingInput('');
   }
+};
 
+const handleAddList = (index) => {
+  if (listInputs[index] && listInputs[index].trim() !== ''){
+    const newTodos = [...todos];
+    newTodos[index].lists.push (listInputs[index]);
+    setTodos (newTodos);
+    setListInputs({...listInputs, [index]: ''});
+  }
+};
 
-}
+const handleDeleteTodo = (index) => {
+  const newTodos = [...todos];
+  newTodos.splice(index, 1);
+  setTodos(newTodos);
+};
+
+const handleListInputChange = (index, value) => {
+  setListInputs({...listInputs, [index]: value});
+};
 
 
 const TodoList = () => {
@@ -25,11 +42,44 @@ const TodoList = () => {
             type="text"
             className="heading-input"
             placeholder="Enter heading"
-
+            value={headingInput}
+            onChange={(e) => {setHeadingInput(e.target.value);}} 
           />
+
+          <button className='add-list-button' onClick={handleAddTodo}>Add Heading</button>
         </div>
+
+        
       </div>
 
+      {/* <div className='todo_main'>
+        {todos.map((todo, index) =>(
+          <div key={index} className="todo-card">
+            <div className="heading_todo">
+              <h3>{todo.heading}</h3>
+              <button className="delete-button-heading" onClick={() => handleDeleteTodo(index)}>Delete Heading</button>
+            </div>
+          </div>
+        ))}
+        <div className='add_list'>
+          <input
+            type='text'
+            className="list-input"
+            placeholder="Add List"
+            value={listInputs[index] || ''}
+            onChange={(e) => handleListInputChange(index, e.target.value)}
+          /> 
+          <ul>
+            {todos.lists.map((list, listIndex)=>(
+              <li key={listIndex} className='todo_inside_list'>
+                <p>{list}</p>
+              </li>
+            ))}
+          </ul>
+          
+         <button className="add-list-button" onClick={() => handleAddList(index)}>Add List</button>  
+        </div>
+      </div> */}
     </>
   );
 };
