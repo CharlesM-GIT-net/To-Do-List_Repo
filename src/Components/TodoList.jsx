@@ -52,7 +52,7 @@ const TodoList = () => {
         
       </div>
 
-      {/* <div className='todo_main'>
+      <div className='todo_main'>
         {todos.map((todo, index) =>(
           <div key={index} className="todo-card">
             <div className="heading_todo">
@@ -79,7 +79,7 @@ const TodoList = () => {
           
          <button className="add-list-button" onClick={() => handleAddList(index)}>Add List</button>  
         </div>
-      </div> */}
+      </div>
     </>
   );
 };
